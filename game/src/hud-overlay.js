@@ -10,6 +10,7 @@ import { formatRaceTime, ordinal, playerLap, racePosition, standings } from './r
 const FONT = '"Trebuchet MS", Verdana, sans-serif';
 
 export function drawHud(ctx, state) {
+  drawTitlePlate(ctx);
   drawPositionAndLap(ctx, state);
   drawSpeedAndClock(ctx, state);
   drawItemSlot(ctx, state);
@@ -20,6 +21,17 @@ export function drawHud(ctx, state) {
   if (state.phase === 'title') drawTitleScreen(ctx, state);
   if (state.phase === 'finished' && state.time - (state.player.finishedAt || 0) > 2.8) drawResultsPanel(ctx, state);
   drawConfetti(ctx, state);
+}
+
+function drawTitlePlate(ctx) {
+  panel(ctx, VIEW_W / 2 - 252, 20, 504, 52, 0.55);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#ffcf3f';
+  ctx.font = '900 31px ' + FONT;
+  ctx.fillText('STEAM BUN GP', VIEW_W / 2 - 92, 47);
+  ctx.fillStyle = '#fff7e6';
+  ctx.font = '700 21px ' + FONT;
+  ctx.fillText('· LANTERN NIGHT', VIEW_W / 2 + 128, 47);
 }
 
 function panel(ctx, x, y, w, h, alpha = 0.66) {
@@ -137,7 +149,7 @@ function drawProgressRibbon(ctx, state) {
 function drawCenterBanner(ctx, text, state) {
   const scale = 1 + 0.06 * Math.sin(state.time * 10);
   ctx.save();
-  ctx.translate(VIEW_W / 2, 196);
+  ctx.translate(VIEW_W / 2, 252);
   ctx.scale(scale, scale);
   ctx.font = '900 76px ' + FONT;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -152,10 +164,10 @@ function drawCenterBanner(ctx, text, state) {
 function drawToast(ctx, text) {
   ctx.font = '900 31px ' + FONT;
   const w = ctx.measureText(text).width + 52;
-  panel(ctx, VIEW_W / 2 - w / 2, 600, w, 56, 0.78);
+  panel(ctx, VIEW_W / 2 - w / 2, 246, w, 56, 0.78);
   ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(text, VIEW_W / 2, 629);
+  ctx.fillText(text, VIEW_W / 2, 275);
 }
 
 function drawCountdown(ctx, state) {

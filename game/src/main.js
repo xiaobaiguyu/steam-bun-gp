@@ -119,7 +119,7 @@ function stageShotScene(name) {
     state.phase = 'racing';
     state.time = 38.5;
     const itemRow = nearestItemRowSegment(0.30);
-    state.player.total = itemRow * 200 + 500;
+    state.player.total = itemRow * 200 - 2100;
     state.player.x = 0.1;
     state.player.speed = MAX_SPEED * 1.08;
     state.player.item = 'chili';
